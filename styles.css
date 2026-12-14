@@ -431,11 +431,19 @@ a {
 
 .experiment-link .card-action {
   display: inline-block;
-  margin-top: .4rem;
+  margin-top: .875rem;
+  background: var(--golden);
+  color: var(--black);
 }
 
-.experiment-link:is(:hover, :focus-visible) .card-action {
-  color: var(--focus);
+.experiment-link:hover .card-action {
+  background: var(--butter-yellow);
+}
+
+.experiment-link:focus-visible .card-action {
+  background: var(--golden);
+  outline: 2px solid var(--butter-yellow);
+  outline-offset: 3px;
 }
 
 .testimonial-grid {
@@ -520,9 +528,14 @@ a {
   gap: .75rem;
 }
 
+.experiment-link .card-action,
 .footer-email,
 .page-back-top {
   padding: .5rem .875rem;
+}
+
+.footer-email,
+.page-back-top {
   background: var(--deep-blue);
   color: var(--white);
 }
