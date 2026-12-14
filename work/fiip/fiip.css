@@ -1,0 +1,75 @@
+.fiip-hero {
+  display: flex;
+  align-items: end;
+  min-height: clamp(22rem, 31vw, 32rem);
+  padding-block: 3rem clamp(1.5rem, 4vw, 3.5rem);
+  background: var(--background);
+  color: var(--slogan);
+}
+
+.fiip-hero h1 {
+  max-width: 24ch;
+  margin: 0;
+}
+
+.fiip-hero p {
+  margin: 1rem 0 0;
+}
+
+.fiip-hero small {
+  font-size: .8125rem;
+}
+
+.fiip-intro h2 {
+  max-width: 28ch;
+  margin: 0 0 1rem;
+}
+
+.fiip-featured {
+  padding-block: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.fiip-featured h2 {
+  padding-top: clamp(1.25rem, 2vw, 2rem);
+  font-size: var(--size-h5);
+}
+
+.work-row-link.fiip-story {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.fiip-story p {
+  margin: 0;
+}
+
+.fiip-approach {
+  padding-block: clamp(2.75rem, 6vw, 6.5rem);
+}
+
+.fiip-approach h2 {
+  margin: 0 0 1.75rem;
+  font-size: var(--size-h5);
+}
+
+.fiip-approach h3 {
+  margin: 0;
+  font-size: var(--size-h6);
+}
+
+.fiip-approach section + section {
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.fiip-approach p,
+.fiip-approach ul {
+  max-width: 68ch;
+  margin: .75rem 0 0;
+}
+
+.fiip-approach ul {
+  padding-inline-start: 1.4em;
+}
+
+.fiip-approach li + li {
+  margin-top: .3em;
+}

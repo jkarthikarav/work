@@ -32,7 +32,197 @@
   <script src="../../../script.js" defer></script>
 </head>
 <body>
-  <main id="main" tabindex="-1"></main>
+  <main id="main" tabindex="-1">
+  <header class="hero-bottom hero-bottom--photo hero-bottom--stacked" data-theme="dark" aria-labelledby="tnfc-title" style="--hero-image:url('../../../assets/tnfc/TNFC.webp');">
+    <div class="content-inner">
+      <h1 id="tnfc-title">Making a research facility easier to discover and access</h1>
+      <p><small>Nov 2024 — Mar 2025</small></p>
+      <p><small>UX Research · UX/UI Design · Front-End Development · WordPress</small></p>
+    </div>
+  </header>
+
+  <section class="section-padded" aria-label="Case study introduction">
+    <div class="content-inner">
+      <div class="large-text">
+        <p>I led the integration of the Toronto Nanofabrication Centre (TNFC) website into the University of Toronto's Department of Electrical and Computer Engineering (ECE).</p>
+        <p>I reorganized information about its research facilities and access requirements, and designed and developed the new pages within ECE's existing website.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" aria-labelledby="integration-title" style="padding-block:clamp(2.75rem,6vw,6.5rem);">
+    <div class="content-inner">
+      <p style="margin:0 0 .5rem;"><strong>From an isolated lab website to</strong></p>
+      <h2 id="integration-title" style="margin:0 0 1.75rem;">Part of ECE's digital ecosystem.</h2>
+      <p>TNFC had its own website, separate from ECE's branding and navigation. Information about its facilities, services and access requirements was spread across several pages.</p>
+      <p>The department wanted to bring TNFC into its primary website. The integration had to preserve the facility's identity and accommodate the needs of those responsible for maintaining its content.</p>
+
+      <div class="figure-grid">
+        <figure>
+            <a href="../../../assets/tnfc/TNFC-before.webp" target="_blank" rel="noopener">
+              <img src="../../../assets/tnfc/TNFC-before.webp" width="1920" height="1143" alt="Standalone TNFC website" loading="lazy">
+            </a>
+            <figcaption><p>A standalone website with its own branding and navigation.</p></figcaption>
+          </figure>
+        <figure>
+            <a href="../../../assets/tnfc/TNFC-after.webp" target="_blank" rel="noopener">
+              <img src="../../../assets/tnfc/TNFC-after.webp" width="6585" height="4938" alt="TNFC within ECE's website" loading="lazy">
+            </a>
+            <figcaption><p>A dedicated content hub within the department's website.</p></figcaption>
+          </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band-dark" data-theme="dark" aria-labelledby="outcomes-title">
+    <div class="grid-inner single-column">
+      <h2 class="heading-small" id="outcomes-title">Key outcomes</h2>
+      <ul class="item-grid auto-grid" role="list">
+        <li>
+          <h3>Integration with ECE</h3>
+          <p>Established a dedicated presence for TNFC within the department's website, branding and navigation.</p>
+        </li>
+        <li>
+          <h3>Greater visibility for research facilities</h3>
+          <p>Moved information about both research facilities from a secondary page to the homepage.</p>
+        </li>
+        <li>
+          <h3>Simpler access to information</h3>
+          <p>Combined five sub-pages into a single page covering the requirements for using TNFC's facilities.</p>
+        </li>
+        <li>
+          <h3>Reusable interface patterns</h3>
+          <p>Developed interface patterns that were later used to integrate the Grid Modernization Centre into ECE's website.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="section-stack">
+    <div class="content-inner">
+    <section aria-labelledby="user-needs-title">
+      <h2 id="user-needs-title">Organizing information around user needs</h2>
+      <p>Several pages on the original website served primarily as directories to other pages. Visitors had to navigate through multiple levels to reach the information they needed.</p>
+      <p>My research and review of the existing content informed two primary user journeys:</p>
+
+      <ul class="item-grid auto-grid compact-grid" role="list">
+        <li>
+          <h3>Discover TNFC</h3>
+          <p>Understand what the facility offers.</p>
+        </li>
+        <li>
+          <h3>Access TNFC</h3>
+          <p>Find out what is required to use its facilities.</p>
+        </li>
+      </ul>
+
+      <p>I used these journeys to determine which pages to retain, which content to combine and where information should appear. The marketing team worked with me to develop the copy for the new structure.</p>
+      <ul class="row-list link-list" role="list">
+        <li class="bordered-row">
+          <a class="row-link" href="https://www.ece.utoronto.ca/toronto-nanofabrication-centre-tnfc/" target="_blank" rel="noopener">TNFC Home <span class="external-arrow" aria-hidden="true"></span></a>
+        </li>
+        <li class="bordered-row">
+          <a class="row-link" href="https://www.ece.utoronto.ca/tnfc-user-access/" target="_blank" rel="noopener">TNFC User Access <span class="external-arrow" aria-hidden="true"></span></a>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="facilities-title">
+      <h2 id="facilities-title">Making research facilities easier to discover</h2>
+      <p>Information about TNFC's two research facilities was located on a sub-page under About Us.</p>
+      <p>Given that these facilities were central to TNFC's services, I recommended placing them directly on the homepage.</p>
+      <p>I designed a card grid that gave each facility its own space and allowed additional facilities to be introduced without changing the layout.</p>
+    </section>
+
+    <section aria-labelledby="access-title">
+      <h2 id="access-title">Bringing access requirements into one place</h2>
+      <p>The information required to use TNFC's facilities was distributed across five sub-pages covering forms, training, fees, policies and compliance.</p>
+
+      <div class="figure-grid">
+        <figure>
+            <a href="../../../assets/tnfc/tnfc-access-orig1.webp" target="_blank" rel="noopener">
+              <img src="../../../assets/tnfc/tnfc-access-orig1.webp" width="1920" height="972" alt="User Access page before integration" loading="lazy">
+            </a>
+            <figcaption><p>User Access page before integration</p></figcaption>
+          </figure>
+        <figure>
+            <a href="../../../assets/tnfc/tnfc-access-orig2.webp" target="_blank" rel="noopener">
+              <img src="../../../assets/tnfc/tnfc-access-orig2.webp" width="1920" height="1113" alt="Access Forms page before integration" loading="lazy">
+            </a>
+            <figcaption><p>Access Forms page before integration</p></figcaption>
+          </figure>
+      </div>
+
+      <p>I combined these requirements into a single User Access page, replacing separate pages with dedicated sections.</p>
+      <p>For lengthy reference material, such as access-fee tables, I recommended that the content team prepare downloadable PDFs that could be linked from the relevant sections.</p>
+    </section>
+
+    <section aria-labelledby="partners-title">
+      <h2 id="partners-title">Giving industry partnerships greater visibility</h2>
+      <p>Our research identified TNFC's partner organizations as an important source of information about the facility's credibility and industry relationships.</p>
+      <p>This information was previously located on a separate Partners page.</p>
+
+      <div class="figure-grid">
+        <figure>
+            <a href="../../../assets/tnfc/TNFC-partners-orig.webp" target="_blank" rel="noopener">
+              <img src="../../../assets/tnfc/TNFC-partners-orig.webp" width="1902" height="830" alt="Original Partners page" loading="lazy">
+            </a>
+            <figcaption><p>Partners page before integration</p></figcaption>
+          </figure>
+        <figure>
+            <a href="../../../assets/tnfc/TNFC-partners-new.webp" target="_blank" rel="noopener">
+              <img src="../../../assets/tnfc/TNFC-partners-new.webp" width="1904" height="493" alt="Partners gallery on the new TNFC homepage" loading="lazy">
+            </a>
+            <figcaption><p>Partners section on the new homepage</p></figcaption>
+          </figure>
+      </div>
+
+      <p>I moved the partner organizations to the homepage, presenting their logos in an automatically scrolling, three-column gallery.</p>
+      <p>Visitors could now identify TNFC's industry partners without leaving the homepage.</p>
+    </section>
+
+    <section aria-labelledby="reuse-title">
+      <h2 id="reuse-title">Designing for continued use</h2>
+      <p>ECE did not have a shared component library at the time. Interface patterns were often recreated across its websites.</p>
+      <p>I designed TNFC's components with reuse in mind. The facility and service card grids, for example, could accommodate additional content without requiring a different layout.</p>
+      <p>The components also had to work within WordPress and accommodate the maintenance requirements of the facility's team.</p>
+      <p>After my contract ended, the patterns developed for TNFC were reused to integrate the Grid Modernization Centre into ECE's website.</p>
+      <div class="figure-grid"><figure>
+            <a href="../../../assets/ece/TNFCvGMC.webp" target="_blank" rel="noopener">
+              <img src="../../../assets/ece/TNFCvGMC.webp" width="1693" height="476" alt="Side by Side comparison of the TNFC and GMC hero sections" loading="lazy">
+            </a>
+            <figcaption><p>ECE Grid Modernization Centre with TNFC Hero section reused</p></figcaption>
+          </figure></div>
+    </section>
+
+    <section aria-labelledby="responsive-title">
+      <h2 id="responsive-title">Designing across screen sizes</h2>
+      <p>I designed and developed the TNFC pages for mobile, tablet, laptop and desktop screens.</p>
+      <p>I adapted the layouts and components for each screen size while retaining the established order and prominence of information.</p>
+
+      <ul class="row-list link-list" role="list">
+        <li class="bordered-row">
+          <a class="row-link" href="https://karthikjambunathan.com/assets/tnfc/TNFC-tablet.webp" target="_blank" rel="noopener">Tablet design — View full design <span class="external-arrow" aria-hidden="true"></span></a>
+        </li>
+        <li class="bordered-row">
+          <a class="row-link" href="https://karthikjambunathan.com/assets/tnfc/TNFC-phone.webp" target="_blank" rel="noopener">Mobile design — View full design <span class="external-arrow" aria-hidden="true"></span></a>
+        </li>
+      </ul>
+    </section>
+  </div>
+
+  </div>
+
+  <section class="section-stack text-inverse" aria-labelledby="reflections-title">
+    <div class="content-inner">
+      <h2 id="reflections-title">Reflections</h2>
+      <p>The integration required me to work within ECE's established website while accommodating TNFC's identity and operational requirements. Changes to the content and interface needed the facility's approval and had to remain manageable for those maintaining the pages.</p>
+      <p>I developed working prototypes for the homepage and its initial sub-page in under two weeks.</p>
+      <p>Some of the proposed design decisions were difficult for stakeholders to envisage through discussion alone. The prototypes gave them something concrete to review before development progressed further.</p>
+      <p>Stakeholder approvals and scheduling took longer than anticipated. As a result, development continued into the final week of my contract, leaving less time than planned for asset preparation, responsive adjustments and visual refinement.</p>
+    </div>
+  </section>
+</main>
   <footer class="site-footer" id="contact" data-theme="light">
     <div class="footer-inner">
       <div class="footer-contact">
@@ -54,12 +244,12 @@
         <div class="footer-nav-last">
           <h2>Select Work</h2>
           <ul role="list">
-            <li><a href="../../../work/ece/" aria-label="Uoft, University of Toronto ECE">Uoft</a></li>
-            <li><a href="../../../work/ece/tnfc/" aria-label="TNFC, Toronto Nanofabrication Centre">TNFC</a></li>
-            <li><a href="../../../work/ece/homepage/" aria-label="Homepage case study for University of Toronto ECE">Homepage</a></li>
-            <li><a href="../../../work/fiip/" aria-label="FIIP, Fix It In Post Studios">FIIP</a></li>
-            <li><a href="../../../work/fiip/ai-pilot/">AI Pilot</a></li>
-            <li><a href="https://copywritingcreatives.substack.com/p/case-study-behind-the-scenes-of-a" target="_blank" rel="noopener">SSYO <span class="external-arrow" aria-hidden="true"></span></a></li>
+            <li><a href="../../../work/ece/" aria-label="Uoft, University of Toronto ECE">ECE at University of Toronto</a></li>
+            <li><a href="../../../work/ece/tnfc/" aria-label="TNFC, Toronto Nanofabrication Centre">Toronto Nanofabrication Centre</a></li>
+            <li><a href="../../../work/ece/homepage/" aria-label="Homepage case study for University of Toronto ECE">ECE at U of T Homepage</a></li>
+            <li><a href="../../../work/fiip/" aria-label="FIIP, Fix It In Post Studios">Consulting for Fix it In Post Studios</a></li>
+            <li><a href="../../../work/fiip/ai-pilot/">AI Pilot for Fix it In Post Studios</a></li>
+            <li><a href="https://copywritingcreatives.substack.com/p/case-study-behind-the-scenes-of-a" target="_blank" rel="noopener">South Shore Youth Organization <span class="external-arrow" aria-hidden="true"></span></a></li>
           </ul>
           <a class="footer-back-top" href="#main">Back to top <span aria-hidden="true">↑</span></a>
         </div>

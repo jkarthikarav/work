@@ -1,0 +1,106 @@
+.ece-hero {
+  display: flex;
+  align-items: end;
+  min-height: clamp(22rem, 31vw, 32rem);
+  padding-block: 3rem clamp(1.5rem, 4vw, 3.5rem);
+  background: linear-gradient(rgb(0 0 0 / .72), rgb(0 0 0 / .72)),
+    var(--background) url("../../assets/ece/campus.webp") center 43% / cover no-repeat;
+  color: var(--slogan);
+}
+
+.ece-hero h1 {
+  max-width: 24ch;
+  margin: 0;
+}
+
+.ece-hero p {
+  margin: 1rem 0 0;
+}
+
+.ece-hero small {
+  font-size: .8125rem;
+}
+
+.ece-story {
+  padding-block: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.ece-story .select-work-inner {
+  align-items: center;
+}
+
+.ece-story-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.work-row-link.ece-story-content {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.ece-story h2 {
+  font-size: var(--size-h5);
+}
+
+.ece-story p {
+  margin: 0;
+}
+
+.ece-work-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ece-work-list .work-row-link {
+  display: flex;
+  align-items: baseline;
+  gap: .5rem;
+}
+
+.ece-approach {
+  padding-block: clamp(2.75rem, 6vw, 6.5rem);
+}
+
+.ece-approach h2 {
+  font-size: var(--size-h5);
+  margin: 0 0 1.75rem;
+}
+
+.ece-approach h3 {
+  font-size: var(--size-h6);
+  margin: 0;
+}
+
+.ece-approach section + section {
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.ece-approach p {
+  max-width: 68ch;
+  margin: .75rem 0 0;
+}
+
+.ece-comparison {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.ece-comparison figure {
+  flex: 1 1 15rem;
+  max-width: 21rem;
+  margin: 0;
+}
+
+.ece-comparison img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ece-comparison figcaption {
+  margin-top: .5rem;
+}

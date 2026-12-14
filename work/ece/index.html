@@ -32,7 +32,105 @@
   <script src="../../script.js" defer></script>
 </head>
 <body>
-  <main id="main" tabindex="-1"></main>
+  <main id="main" tabindex="-1">
+    <header class="hero-bottom hero-bottom--photo" style="--hero-image:url('../../assets/ece/campus.webp');--hero-y:43%;" data-theme="dark" aria-labelledby="ece-title">
+      <div class="content-inner">
+        <h1 id="ece-title">The Edward S. Rogers Sr. Department of Electrical &amp; Computer Engineering</h1>
+        <p><small>University of Toronto · June 2024 – March 2025</small></p>
+      </div>
+    </header>
+
+    <section class="section-padded" aria-label="Engagement overview">
+      <div class="content-inner">
+        <div class="large-text">
+          <p>As part of ECE’s strategy to consolidate its websites, I worked on improving access to information about academic programs, research and industry opportunities. I developed a repeatable process for integrating websites within the department’s existing WordPress ecosystem.</p>
+        </div>
+      </div>
+    </section>
+
+    <article class="section-grid split-row" aria-labelledby="tnfc-title">
+      <div class="content-inner">
+        <h3>Key Project</h3>
+      </div>
+      <div class="split-grid">
+        <img class="fluid-image" src="../../assets/ece/TNFC.webp" alt="" width="1000" height="667">
+        <div class="bordered-row row-link single-track">
+          <h2 id="tnfc-title">Making research facilities more accessible</h2>
+          <p>Bringing the Toronto Nanofabrication Centre into ECE’s website and reorganizing information about its research facilities and access requirements.</p>
+          <a class="card-action" id="tnfc-action" href="/work/ece/tnfc/index.html" aria-labelledby="tnfc-action tnfc-title">Read full story <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </article>
+
+    
+    <section class="section-stack" aria-labelledby="ece-approach-title">
+      <div class="content-inner">
+        <h2 id="ece-approach-title">A departmental approach to website integration</h2>
+        <section>
+          <h3>Understanding what visitors need</h3>
+          <p>I interviewed stakeholders, reviewed engineering department websites across North America and spoke informally with students and faculty.</p>
+          <p>This research helped me prioritize two audiences: undergraduate students choosing their major and graduate applicants evaluating the department’s research and industry connections. I used their needs to guide decisions about content and navigation across ECE’s websites.</p>
+          <div class="figure-grid">
+            <figure>
+            <a href="../../assets/ece/Other.webp" target="_blank" rel="noopener">
+              <img src="../../assets/ece/Other.webp" width="16383" height="9600" alt="Student focused pages built for the ECE website" loading="lazy">
+            </a>
+            <figcaption><p>ECE Industry & Student Research</p></figcaption>
+          </figure>
+          </div>
+        </section>
+        <section>
+          <h3>Working within existing systems</h3>
+          <p>ECE’s websites used WordPress. I worked within this system to integrate standalone websites and reorganize existing content. I developed interface patterns that could be used across departmental properties while accommodating the information needs of each.</p>
+        </section>
+        <section>
+          <h3>Designing for long-term maintenance</h3>
+          <p>I designed and built responsive components that content editors could duplicate and adapt by editing their content. Components developed through this work were subsequently reused across other departmental websites, including the Grid Modernization Centre.</p>
+          <div class="figure-grid">
+            <figure>
+            <a href="../../assets/ece/events-now.webp" target="_blank" rel="noopener">
+              <img src="../../assets/ece/events-now.webp" width="1920" height="1756" alt="ECE Events page built with reusable components" loading="lazy">
+            </a>
+            <figcaption><p>ECE Events Page</p></figcaption>
+          </figure>
+            <figure>
+            <a href="../../assets/ece/TNFCvGMC.webp" target="_blank" rel="noopener">
+              <img src="../../assets/ece/TNFCvGMC.webp" width="1693" height="476" alt="Side by Side comparison of the TNFC and GMC hero sections" loading="lazy">
+            </a>
+            <figcaption><p>ECE Grid Modernization Centre with TNFC Hero section reused</p></figcaption>
+          </figure>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <nav class="content-inner" aria-label="Additional work">
+      <h3>Pages built</h3>
+      <ul class="row-list link-list" role="list">
+        <li class="bordered-row">
+          <a class="row-link" href="https://www.ece.utoronto.ca/events/" target="_blank" rel="noopener">Departmental Events <span class="external-arrow" aria-hidden="true"></span></a>
+        </li>
+        <li class="bordered-row">
+          <a class="row-link" href="https://www.ece.utoronto.ca/industry-opportunities/" target="_blank" rel="noopener">Industry Opportunities <span class="external-arrow" aria-hidden="true"></span></a>
+        </li>
+        <li class="bordered-row">
+          <a class="row-link" href="https://www.ece.utoronto.ca/research/studentresearchopportunities/" target="_blank" rel="noopener">Student Research Opportunities <span class="external-arrow" aria-hidden="true"></span></a>
+        </li>
+      </ul>
+    </nav>
+
+    <article class="section-grid split-row" aria-labelledby="homepage-title">
+      <div class="split-grid">
+        <img class="fluid-image" src="../../assets/ece/ECE-Latest-Home.webp" alt="Undergraduate and graduate program cards on the ECE homepage" width="900" height="571" loading="lazy">
+        <div class="bordered-row row-link single-track">
+          <h2 id="homepage-title">Helping prospective students explore ECE</h2>
+          <p>Redesigning the departmental homepage around the information students need when considering ECE for their education.</p>
+          <a class="card-action" id="homepage-action" href="homepage/" aria-labelledby="homepage-action homepage-title">Read full story <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </article>
+
+  </main>
   <footer class="site-footer" id="contact" data-theme="light">
     <div class="footer-inner">
       <div class="footer-contact">
@@ -54,12 +152,12 @@
         <div class="footer-nav-last">
           <h2>Select Work</h2>
           <ul role="list">
-            <li><a href="../../work/ece/" aria-label="Uoft, University of Toronto ECE">Uoft</a></li>
-            <li><a href="../../work/ece/tnfc/" aria-label="TNFC, Toronto Nanofabrication Centre">TNFC</a></li>
-            <li><a href="../../work/ece/homepage/" aria-label="Homepage case study for University of Toronto ECE">Homepage</a></li>
-            <li><a href="../../work/fiip/" aria-label="FIIP, Fix It In Post Studios">FIIP</a></li>
-            <li><a href="../../work/fiip/ai-pilot/">AI Pilot</a></li>
-            <li><a href="https://copywritingcreatives.substack.com/p/case-study-behind-the-scenes-of-a" target="_blank" rel="noopener">SSYO <span class="external-arrow" aria-hidden="true"></span></a></li>
+            <li><a href="../../work/ece/" aria-label="Uoft, University of Toronto ECE">ECE at University of Toronto</a></li>
+            <li><a href="../../work/ece/tnfc/" aria-label="TNFC, Toronto Nanofabrication Centre">Toronto Nanofabrication Centre</a></li>
+            <li><a href="../../work/ece/homepage/" aria-label="Homepage case study for University of Toronto ECE">ECE at U of T Homepage</a></li>
+            <li><a href="../../work/fiip/" aria-label="FIIP, Fix It In Post Studios">Consulting for Fix it In Post Studios</a></li>
+            <li><a href="../../work/fiip/ai-pilot/">AI Pilot for Fix it In Post Studios</a></li>
+            <li><a href="https://copywritingcreatives.substack.com/p/case-study-behind-the-scenes-of-a" target="_blank" rel="noopener">South Shore Youth Organization <span class="external-arrow" aria-hidden="true"></span></a></li>
           </ul>
           <a class="footer-back-top" href="#main">Back to top <span aria-hidden="true">↑</span></a>
         </div>
