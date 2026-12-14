@@ -413,6 +413,22 @@ a {
   display: block;
 }
 
+/* Card titles follow the active theme, including interactive light states. */
+.hero-card :is(h1, h2),
+[data-theme="dark"] :is(.principles, .item-grid) > li > h3,
+[data-theme="dark"] .experiment-link > h3 {
+  color: var(--slogan);
+}
+
+/* A subtle raised surface on deep-blue section backgrounds. */
+[data-theme="dark"]:is(.approach-band, .band-dark) :is(.principles, .item-grid) > li,
+[data-theme="dark"]:is(.approach-band, .band-dark) .experiment-link {
+  background: color-mix(in srgb, var(--deep-blue) 92%, var(--white));
+  color: var(--cream);
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border-radius: .25rem;
+}
+
 .experiment-link .card-action {
   display: inline-block;
   margin-top: .4rem;
