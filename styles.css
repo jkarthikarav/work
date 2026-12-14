@@ -794,3 +794,55 @@ a {
 .figure-grid img { display: block; width: 100%; height: auto; }
 .figure-grid figcaption { margin-top: .75rem; }
 .figure-grid figcaption p { margin: .35rem 0 0; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.split-grid + .split-grid { margin-top: clamp(3rem, 6vw, 6rem); }
+
+.media-grid { grid-template-columns: minmax(0, 1fr); }
+
+@media (min-width: 600px) {
+  .media-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1200px) {
+  .media-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.media-grid h3 {
+  margin: .75rem 0 .25rem;
+  font-size: var(--size-h6);
+}
+
+.media-grid a:is(:hover, :focus-visible) h3 { text-decoration: underline; }
+
+.play-thumbnail {
+  position: relative;
+  display: block;
+  background: var(--black);
+}
+
+.play-thumbnail img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.play-thumbnail::after {
+  content: "";
+  position: absolute;
+  bottom: .625rem;
+  left: .625rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--accent-secondary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%23181818' d='M7 5v10l8-5z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+a:is(:hover, :focus-visible) .play-thumbnail::after { background-color: var(--butter-yellow); }
