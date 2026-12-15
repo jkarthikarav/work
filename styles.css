@@ -16,7 +16,8 @@
   --white: #F9F9F9;
 
   --header-height: 4rem;
-  --navigation-offset: var(--header-height);
+  --header-inset: 1rem;
+  --navigation-offset: calc(var(--header-height) + var(--header-inset));
 
   --font-family: "Atkinson Hyperlegible Next", Arial, sans-serif;
   --size-display: 3rem;
@@ -200,6 +201,8 @@ html {
 }
 
 .site-navigation {
+  padding-top: var(--header-inset);
+  pointer-events: none;
   position: sticky;
   top: 0;
   z-index: 10;
@@ -221,7 +224,13 @@ html {
   }
 }
 
+.site-header,
+.floating-action {
+  pointer-events: auto;
+}
+
 .site-header {
+  border-radius: .5rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
