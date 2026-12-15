@@ -828,8 +828,12 @@ html {
   transform: scaleY(-1);
   pointer-events: none;
   background-color: var(--butter-yellow);
-  -webkit-mask: url("assets/shard-tile.svg") center / auto 50% round;
-  mask: url("assets/shard-tile.svg") center / auto 50% round;
+  /* Pin each row to its edge. Only repeat across the width. */
+  --shard-rows:
+    url("assets/shard-tile.svg") left top / auto 50% round no-repeat,
+    url("assets/shard-tile.svg") left bottom / auto 50% round no-repeat;
+  -webkit-mask: var(--shard-rows);
+  mask: var(--shard-rows);
   mask-mode: alpha;
 }
 
