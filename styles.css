@@ -231,8 +231,20 @@ html {
 }
 
 .site-header img {
+  display: block;
   width: 3rem;
   height: auto;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .site-header a:hover img {
+    animation: rotate-clockwise .6s ease-in-out;
+  }
+}
+
+@keyframes rotate-clockwise {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 .site-header a:is(:hover, :focus-visible) {
