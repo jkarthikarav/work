@@ -376,7 +376,7 @@ a {
   font-size: var(--size-h5);
 }
 
-.lead-text {
+.approach-lead {
   max-width: 30ch;
   margin: 0;
   font-size: var(--size-h3);
@@ -384,7 +384,7 @@ a {
   line-height: 1.2;
 }
 
-.lead-text + p {
+.approach-lead + p {
   max-width: 54ch;
   margin: 1rem 0 0;
 }
