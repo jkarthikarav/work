@@ -633,7 +633,7 @@ html {
   display: block;
   height: 8vh;
   margin-top: var(--footer-spacing);
-  background: url("assets/shards.svg") center bottom / 100% 100% no-repeat;
+  background: url("assets/shard.webp") center bottom / 90px auto repeat;
 }
 
 .footer-inner,
