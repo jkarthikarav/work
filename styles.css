@@ -843,21 +843,13 @@ a {
   grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
   padding-top: 2rem;
-  --tilt: -7deg;
-  --offset: 0rem;
 }
-
-.cover-grid a:nth-child(even) { --tilt: 7deg; }
 
 @media (min-width: 768px) {
   .cover-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     margin-bottom: 4rem;
   }
-  .cover-grid a:first-child { --tilt: -11deg; --offset: 1rem; }
-  .cover-grid a:nth-child(2) { --tilt: -4deg; }
-  .cover-grid a:nth-child(3) { --tilt: 4deg; }
-  .cover-grid a:last-child { --tilt: 11deg; --offset: 1rem; }
 }
 
 .cover-grid img {
@@ -865,7 +857,8 @@ a {
   width: 100%;
   height: auto;
   border-radius: .5rem;
-  transform: translateY(var(--offset)) rotate(var(--tilt));
+  transform: translateY(-1.5rem) scale(1.05);
+  box-shadow: 0 1rem 1.5rem rgb(0 0 0 / .25);
 }
 
 .cover-label {
@@ -877,19 +870,33 @@ a {
   font-size: var(--size-small);
   font-weight: 600;
   line-height: 1.3;
-  opacity: 0;
+  transform: translateY(-1.5rem);
 }
 
-.cover-grid a:is(:hover, :focus-visible, :active) { z-index: 1; }
-.cover-grid a:is(:hover, :focus-visible, :active) .cover-label { opacity: 1; }
-.cover-grid a:is(:hover, :focus-visible, :active) img {
-  transform: none;
-  box-shadow: 0 1rem 1.5rem rgb(0 0 0 / .25);
-}
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+  .cover-grid a:first-child { --tilt: -11deg; --offset: 1rem; }
+  .cover-grid a:nth-child(2) { --tilt: -4deg; }
+  .cover-grid a:nth-child(3) { --tilt: 4deg; }
+  .cover-grid a:last-child { --tilt: 11deg; --offset: 1rem; }
 
-@media (prefers-reduced-motion: no-preference) {
-  .cover-grid img { transition: transform .25s ease, box-shadow .25s ease; }
-  .cover-label { transition: opacity .2s ease, transform .25s ease; }
-  .cover-grid a:is(:hover, :focus-visible, :active) img { transform: translateY(-1.5rem) scale(1.05); }
-  .cover-grid a:is(:hover, :focus-visible, :active) .cover-label { transform: translateY(-1.5rem); }
+  .cover-grid a:not(:hover, :focus-visible, :active) img {
+    transform: translateY(var(--offset, 0rem)) rotate(var(--tilt));
+    box-shadow: none;
+  }
+
+  .cover-grid a:not(:hover, :focus-visible, :active) .cover-label {
+    opacity: 0;
+    transform: none;
+  }
+
+  .cover-grid a:is(:hover, :focus-visible, :active) { z-index: 1; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cover-grid img, .cover-label { transform: none; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .cover-grid img { transition: transform .25s ease, box-shadow .25s ease; }
+    .cover-label { transition: opacity .2s ease, transform .25s ease; }
+  }
 }
