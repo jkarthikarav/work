@@ -64,3 +64,21 @@ if (backToTop) {
   window.addEventListener("pageshow", updateBackToTop);
   updateBackToTop();
 }
+
+const navigation = document.querySelector(".site-navigation");
+const pageHero = document.querySelector("main > :is(.hero, .hero-bottom)");
+
+if (navigation && pageHero) {
+  function updateNavigation() {
+    const visible = String(pageHero.getBoundingClientRect().bottom > 0);
+    if (navigation.dataset.heroVisible !== visible) {
+      navigation.dataset.heroVisible = visible;
+    }
+  }
+
+  window.addEventListener("scroll", updateNavigation, { passive: true });
+  window.addEventListener("resize", updateNavigation);
+  window.addEventListener("pageshow", updateNavigation);
+  new ResizeObserver(updateNavigation).observe(pageHero);
+  updateNavigation();
+}

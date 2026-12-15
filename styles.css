@@ -15,6 +15,9 @@
   --black: #181818;
   --white: #F9F9F9;
 
+  --header-height: 4rem;
+  --navigation-offset: var(--header-height);
+
   --font-family: "Atkinson Hyperlegible Next", Arial, sans-serif;
   --size-display: 3rem;
   --size-h1: 2.25rem;
@@ -189,6 +192,82 @@ a {
 :focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 3px;
+}
+
+/* Reserve the visible control's height for anchor and keyboard navigation. */
+html {
+  scroll-padding-top: var(--navigation-offset);
+}
+
+.site-navigation {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.site-navigation[data-hero-visible] {
+  position: fixed;
+  inset-inline: 0;
+}
+
+.site-navigation[data-hero-visible="true"] {
+  visibility: hidden;
+  transform: translateY(-100%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-navigation[data-hero-visible="false"] {
+    transition: transform .24s ease-out;
+  }
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-height);
+  padding-inline: 2rem;
+  background: var(--cream);
+}
+
+.site-header img {
+  width: 3rem;
+  height: auto;
+}
+
+.site-header a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+
+.floating-action {
+  display: none;
+}
+
+@media (max-width: 968px) {
+  :root {
+    --floating-inset: max(1rem, env(safe-area-inset-top));
+    /* Email button line height plus its vertical padding. */
+    --navigation-offset: calc(var(--floating-inset) + 1.35 * var(--size-small) + 1rem);
+  }
+
+  .site-header {
+    display: none;
+  }
+
+  .site-navigation {
+    width: fit-content;
+    margin-left: auto;
+    padding-top: var(--floating-inset);
+    padding-right: max(1rem, env(safe-area-inset-right));
+  }
+
+  .site-navigation[data-hero-visible] {
+    left: auto;
+  }
+
+  .floating-action {
+    display: block;
+  }
 }
 
 .hero {
@@ -551,17 +630,19 @@ a {
 
 .experiment-link .card-action,
 .footer-email,
+.floating-action,
 .page-back-top {
   padding: .5rem .875rem;
 }
 
 .footer-email,
+.floating-action,
 .page-back-top {
   background: var(--deep-blue);
   color: var(--white);
 }
 
-:is(.footer-email, .page-back-top):is(:hover, :focus-visible) {
+:is(.footer-email, .floating-action, .page-back-top):is(:hover, :focus-visible) {
   background: var(--blue);
   color: var(--black);
 }
