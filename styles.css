@@ -1043,6 +1043,18 @@ html {
 }
 
 @media (min-width: 1024px) {
-  .footer-inner--links-first .footer-nav { grid-column: 1 / span 7; }
-  .footer-inner--links-first .footer-contact { grid-column: 8 / -1; }
+  .footer-inner--links-first {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    column-gap: clamp(3rem, 5vw, 6rem);
+  }
+
+  .footer-inner--links-first .footer-nav { grid-column: 1; }
+
+  .footer-inner--links-first .footer-contact {
+    grid-column: 2;
+    text-align: right;
+  }
+
+  .footer-inner--links-first .footer-contact img { margin-left: auto; }
+  .footer-inner--links-first .footer-actions { justify-content: flex-end; }
 }
