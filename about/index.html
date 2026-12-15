@@ -28,11 +28,11 @@
   <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicon/apple-touch-icon.png">
   <link rel="manifest" href="../assets/favicon/site.webmanifest">
-  <link rel="stylesheet" href="../styles.css?v=20261214-15">
+  <link rel="stylesheet" href="../styles.css?v=20261214-19">
   <script src="../script.js?v=20261214-8" defer></script>
 </head>
 <body>
-  <div class="site-navigation">
+  <div class="site-navigation" data-hero-visible="true">
     <header class="site-header content-inner">
       <a href="../#main" aria-label="Karthik — top of homepage">
         <img src="../assets/Logo-logomark-dark.webp" width="48" height="48" alt="Karthik">
@@ -43,67 +43,51 @@
   </div>
   <main id="main" tabindex="-1">
     <h1 class="visually-hidden">About Karthik Aravind Jambunathan</h1>
-    <div class="section-grid" data-theme="light">
-      <section class="split-grid" aria-labelledby="work-title">
-        <h2 id="work-title">Work history</h2>
-        <div>
-          <article class="bordered-row row-link">
-            <div>
-              <h3>Lead Product Designer</h3>
-              <span>Copywriting Creatives</span>
-            </div>
-            <small>Apr 2025 — Present</small>
-          </article>
-          <article class="bordered-row row-link">
-            <div>
-              <h3>Principal Design Consultant (part-time)</h3>
-              <span>JKR Business Consultancy</span>
-            </div>
-            <small>Sep 2021 — Present</small>
-          </article>
-          <article class="bordered-row row-link">
-            <div>
-              <h3>Website Production Designer</h3>
-              <span>University of Toronto · Electrical &amp; Computer Engineering</span>
-            </div>
-            <small>Jun 2024 — Mar 2025</small>
-          </article>
-          <article class="bordered-row row-link">
-            <div>
-              <h3>Design Consultant (part-time)</h3>
-              <span>Fix It In Post Studios</span>
-            </div>
-            <small>Sep 2021 — Nov 2023</small>
-          </article>
-          <article class="bordered-row row-link">
-            <div>
-              <h3>Production Team Lead</h3>
-              <span>Fix It In Post Studios</span>
-            </div>
-            <small>Jan 2021 — Aug 2021</small>
-          </article>
+    <div class="hero" data-theme="dark">
+      <div class="hero-inner">
+        <img class="hero-logo" src="../assets/Logo-full-on-dark.webp" alt="Karthik" width="1553" height="197">
+      </div>
+      <div class="content-inner split-40-60">
+        <img src="../assets/Karthik-002.webp" alt="Portrait of Karthik Jambunathan" width="808" height="1040">
+        <div class="large-text">
+          <p>I've always been interested in the little things people do that often go unnoticed. How they adapt to their circumstances, find shortcuts and develop their own ways of getting things done.</p>
+          <p>Much of my work stems from this curiosity. I enjoy understanding why things work the way they do and figuring out where they could work better.</p>
         </div>
-      </section>
-      <section class="split-grid" aria-labelledby="education-title">
-        <h2 id="education-title">Education</h2>
-        <div>
-          <article class="bordered-row row-link">
-            <div>
-              <h3>Master of Information (UX Design)</h3>
-              <span>University of Toronto</span>
-            </div>
-            <small>Sep 2023 — Jun 2025</small>
-          </article>
-          <article class="bordered-row row-link">
-            <div>
-              <h3>Master of Science (Electronic Media)</h3>
-              <span>Anna University</span>
-            </div>
-            <small>Aug 2016 — Jul 2021</small>
-          </article>
-        </div>
-      </section>
+      </div>
     </div>
+
+    <div class="section-stack">
+      <div class="content-inner">
+        <section aria-labelledby="people-title">
+          <h2 id="people-title">Working alongside people</h2>
+          <p>I prefer to understand a business by working alongside the people who run it. Observing their day-to-day work helps me understand the nuances of their responsibilities, the difficulties they encounter and the practices they've developed over time.</p>
+          <p>Ethnographic research forms an important part of my approach. It allows me to make recommendations grounded in how an organization actually operates.</p>
+        </section>
+        <section aria-labelledby="growth-title">
+          <h2 id="growth-title">Designing for growth</h2>
+          <p>I believe processes should provide enough structure to help people do their jobs without restricting their ability to exercise judgment.</p>
+          <p>Part of my responsibility is identifying which practices are worth preserving, which need refinement and which need to be reconsidered altogether. I aim to establish ways of working that remain practical as a business grows.</p>
+        </section>
+      </div>
+    </div>
+
+    <section class="section-padded band-cream" data-theme="light" aria-labelledby="education-title">
+      <div class="content-inner">
+        <h2 class="text-body" id="education-title">Education</h2>
+        <ul class="principles grid-pair" role="list">
+          <li>
+            <h3>Master of Information (UX Design)</h3>
+            <p>University of Toronto</p>
+            <small>Sep 2023 — Jun 2025</small>
+          </li>
+          <li>
+            <h3>Master of Science (Electronic Media)</h3>
+            <p>Anna University</p>
+            <small>Aug 2016 — Jul 2021</small>
+          </li>
+        </ul>
+      </div>
+    </section>
 
     <section class="band-dark" data-theme="dark" aria-labelledby="playlist-title">
       <div class="grid-inner single-column">

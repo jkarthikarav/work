@@ -1079,3 +1079,39 @@ html {
   .footer-inner--links-first .footer-contact img { margin-left: auto; }
   .footer-inner--links-first .footer-actions { justify-content: flex-end; }
 }
+
+.hero-logo:first-child { margin-top: 0; }
+
+.split-40-60 {
+  display: grid;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  margin-top: clamp(2rem, 5vw, 5rem);
+}
+
+.split-40-60 > img {
+  width: min(100%, 280px);
+  height: auto;
+  justify-self: center;
+}
+
+.band-cream { --background: var(--cream); }
+.text-body { font: inherit; margin: 0; }
+
+.band-cream .principles > li {
+  background: #fff;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border-radius: .25rem;
+}
+
+.grid-pair h3 { margin: 0; text-wrap: balance; }
+.grid-pair p { margin: 1rem 0 0; }
+
+@media (min-width: 768px) {
+  .split-40-60 {
+    width: min(100% - 4rem, 62rem);
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+  .split-40-60 > img { width: 100%; }
+  .grid-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
