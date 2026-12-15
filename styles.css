@@ -214,31 +214,13 @@ html {
 }
 
 .site-navigation[data-hero-visible="true"] {
+  transform: translateY(-100%);
   visibility: hidden;
 }
 
-.header-shards {
-  visibility: visible;
-  pointer-events: none;
-}
-
-.header-shards .site-header {
-  position: absolute;
-  inset: var(--header-inset) 0 auto;
-  pointer-events: none;
-}
-
-.site-navigation:has(> .header-shards) > .site-header {
-  opacity: 0;
-}
-
-@media (max-width: 968px) and (prefers-reduced-motion: no-preference) {
-  .site-navigation[data-hero-visible="true"] {
-    transform: translateY(-100%);
-  }
-
-  .site-navigation[data-hero-visible="false"] {
-    transition: transform .24s ease-out;
+@media (prefers-reduced-motion: no-preference) {
+  .site-navigation[data-hero-visible] {
+    transition: transform .24s ease-in-out, visibility .24s;
   }
 }
 
