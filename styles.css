@@ -625,16 +625,13 @@ html {
 }
 
 .site-footer--shards {
-  padding-bottom: 0;
-}
-
-.site-footer--shards::after {
-  content: "";
-  display: block;
-  height: 8vh;
-  margin-top: var(--footer-spacing);
-  /* Two equal rows. Round horizontally to keep both edge tiles whole. */
-  background: url("assets/shard-tile.svg") center / auto 50% round round;
+  --row-height: clamp(1rem, calc(8vh / 3), 2rem);
+  --tile: url("assets/shard-tile.svg");
+  padding-bottom: calc(var(--footer-spacing) + 3 * var(--row-height));
+  background-image: var(--tile), var(--tile), var(--tile);
+  background-size: auto var(--row-height);
+  background-position: left bottom, left bottom var(--row-height), left bottom calc(2 * var(--row-height));
+  background-repeat: round no-repeat;
 }
 
 .footer-inner,
