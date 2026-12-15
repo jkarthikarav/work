@@ -810,12 +810,26 @@ html {
 }
 
 .hero-bottom {
+  --shard-height: 8vh;
+  position: relative;
   display: flex;
   align-items: end;
   min-height: clamp(22rem, 31vw, 32rem);
-  padding-block: 3rem clamp(1.5rem, 4vw, 3.5rem);
+  padding-block: calc(var(--shard-height) + 1.5rem) clamp(1.5rem, 4vw, 3.5rem);
   background: var(--background);
   color: var(--slogan);
+}
+
+.hero-bottom::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--shard-height);
+  pointer-events: none;
+  background-color: var(--butter-yellow);
+  -webkit-mask: url("assets/shard-tile.svg") center / auto 50% round;
+  mask: url("assets/shard-tile.svg") center / auto 50% round;
+  mask-mode: alpha;
 }
 
 .hero-bottom h1 {
