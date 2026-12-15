@@ -1017,6 +1017,8 @@ html {
   }
 }
 
+.footer-inner--links-first .footer-contact img + .footer-actions { margin-top: 1rem; }
+
 .footer-inner--links-first .footer-nav {
   grid-column: 1 / -1;
   grid-template-columns: minmax(0, 1fr);
@@ -1045,7 +1047,7 @@ html {
 @media (min-width: 1024px) {
   .footer-inner--links-first {
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-    column-gap: clamp(3rem, 5vw, 6rem);
+    column-gap: clamp(24px, calc(6vw - 37.44px), 78px);
   }
 
   .footer-inner--links-first .footer-nav { grid-column: 1; }
