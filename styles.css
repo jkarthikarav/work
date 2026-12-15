@@ -618,9 +618,22 @@ html {
 }
 
 .site-footer {
-  padding-block: clamp(2.75rem, 6vw, 6.5rem);
+  --footer-spacing: clamp(2.75rem, 6vw, 6.5rem);
+  padding-block: var(--footer-spacing);
   background: var(--cream);
   color: var(--black);
+}
+
+.site-footer--shards {
+  padding-bottom: 0;
+}
+
+.site-footer--shards::after {
+  content: "";
+  display: block;
+  height: 8vh;
+  margin-top: var(--footer-spacing);
+  background: url("assets/shards.svg") center bottom / 100% 100% no-repeat;
 }
 
 .footer-inner,
