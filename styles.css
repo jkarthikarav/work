@@ -633,7 +633,8 @@ html {
   display: block;
   height: 8vh;
   margin-top: var(--footer-spacing);
-  background: url("assets/shard.webp") center bottom / 90px auto repeat;
+  /* Two equal rows. Round horizontally to keep both edge tiles whole. */
+  background: url("assets/shard-tile.svg") center / auto 50% round round;
 }
 
 .footer-inner,
