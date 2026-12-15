@@ -407,8 +407,27 @@ a {
   margin: .35rem 0 0;
 }
 
+.full-row {
+  container-type: inline-size;
+}
+
+@container (min-width: 30rem) {
+  .experiments { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@container (min-width: 46rem) {
+  .experiments { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
 .experiment-link {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
+}
+
+.experiment-link > p {
+  flex-grow: 1;
 }
 
 /* Card titles follow the active theme, including interactive light states. */
@@ -444,8 +463,11 @@ a {
   outline-offset: 3px;
 }
 
+.testimonials > .approach-lead {
+  padding-bottom: 2rem;
+}
+
 .testimonial-grid {
-  margin-top: 1.75rem;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
