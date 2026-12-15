@@ -1040,7 +1040,7 @@ html {
   .footer-inner--links-first .footer-nav ul {
     grid-auto-flow: column;
     grid-template-rows: repeat(5, auto);
-    grid-auto-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
   }
 }
 
