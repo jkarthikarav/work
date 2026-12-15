@@ -825,6 +825,7 @@ html {
   position: absolute;
   inset: 0 0 auto;
   height: var(--shard-height);
+  transform: scaleY(-1);
   pointer-events: none;
   background-color: var(--butter-yellow);
   -webkit-mask: url("assets/shard-tile.svg") center / auto 50% round;
