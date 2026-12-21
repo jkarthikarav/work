@@ -140,3 +140,22 @@ function startVerticalSlider(container) {
 }
 
 document.querySelectorAll(".vertical-slider").forEach(startVerticalSlider);
+
+document.querySelectorAll(".video-background > video").forEach(video => {
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let visible = false;
+  function update() {
+    if (!visible || document.hidden || reduced.matches) {
+      video.pause();
+    } else {
+      video.muted = true;
+      video.play().catch(() => {}); // Keep the poster if autoplay is blocked.
+    }
+  }
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    update();
+  }).observe(video);
+  reduced.addEventListener("change", update);
+  document.addEventListener("visibilitychange", update);
+});

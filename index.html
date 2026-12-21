@@ -28,10 +28,8 @@
   <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
   <link rel="manifest" href="assets/favicon/site.webmanifest">
-  <link rel="stylesheet" href="styles.css?v=20261220-2">
-  <link rel="stylesheet" href="assets/hero-preview.css">
-  <script src="assets/hero-preview.js" defer></script>
-  <script src="script.js?v=20261220-1" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261220-3">
+  <script src="script.js?v=20261220-3" defer></script>
 </head>
 <body>
   <div class="site-navigation" data-hero-visible="true">
@@ -44,7 +42,8 @@
     <a class="floating-action card-action" href="#work">See My Impact</a>
   </div>
   <main id="main" tabindex="-1">
-    <section class="hero" data-theme="dark" aria-labelledby="hero-title">
+    <section class="hero video-background" data-theme="dark" aria-labelledby="hero-title">
+      <video poster="assets/hero-background.webp" muted loop playsinline preload="none" aria-hidden="true" src="assets/hero-background.mp4"></video>
       <div class="hero-inner">
         <div class="hero-cards">
           <div class="hero-card">
@@ -78,9 +77,6 @@
         </div>
         <img class="hero-logo" src="assets/Logo-full-on-dark.webp" alt="Karthik" width="1553" height="197">
       </div>
-    </section>
-    <section id="video-hero" class="hero" data-theme="dark" aria-label="Video background preview" hidden>
-      <video poster="assets/hero-preview.webp" muted loop playsinline preload="none" aria-hidden="true" src="assets/hero-preview.mp4"></video>
     </section>
     <section class="about-intro" data-theme="light" aria-label="About Karthik">
       <div class="about-intro-inner">
