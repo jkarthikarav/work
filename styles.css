@@ -345,15 +345,6 @@ html {
   border: 1px solid var(--card-border);
 }
 
-.testimonial-link {
-  --card-border: var(--blue);
-  --card-label: var(--golden);
-
-  background: var(--background);
-  color: var(--text);
-  border: 1px solid var(--card-border);
-}
-
 .hero-card {
   display: flex;
   flex-direction: column;
@@ -362,7 +353,7 @@ html {
 }
 
 @media (hover: hover) {
-  :is(.hero-card, .testimonial-link):is(:hover, :focus-within) {
+  .hero-card:is(:hover, :focus-within) {
     color-scheme: light;
     --background: var(--white);
     --text: var(--black);
@@ -611,37 +602,60 @@ html {
   outline-offset: 3px;
 }
 
-.testimonials > .approach-lead {
-  padding-bottom: 2rem;
+.section-padded.band-white {
+  background: #fff;
+  color: var(--black);
 }
 
-.testimonial-grid {
+.band-white h2 {
+  margin: 0 0 clamp(1.5rem, 3vw, 3rem);
+  text-align: center;
+}
+
+.quote-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1.5rem;
-}
-
-.testimonial-link {
-  display: flex;
-}
-
-.testimonial {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
   gap: 1rem;
-  margin: 0;
-  padding: clamp(1rem, 2.2vw, 2rem);
+  grid-template-columns: minmax(0, 1fr);
 }
 
-.testimonial blockquote,
-.testimonial p {
-  margin: 0;
+@media (min-width: 48rem) {
+  .quote-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-.testimonial figcaption {
+.quote-grid figure {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: clamp(1.25rem, 2.2vw, 2rem);
+  border: 1px solid #dedede;
+  border-radius: .5rem;
+}
+
+.quote-grid :is(figure, blockquote, p) { margin: 0; }
+
+.quote-grid figcaption {
+  display: flex;
+  align-items: center;
+  gap: .875rem;
   margin-top: auto;
-  font-weight: 600;
+}
+
+.quote-grid strong {
+  display: block;
+  font-size: 1rem;
+}
+
+.quote-grid img {
+  display: block;
+  width: 4rem;
+  height: 4rem;
+  border-radius: .5rem;
+  object-fit: cover;
+}
+
+.quote-grid img[alt=""] {
+  padding: .625rem;
+  background: var(--white);
 }
 
 .external-arrow {
@@ -814,8 +828,7 @@ html {
     width: calc((min(100% - 4rem, 94rem) - clamp(1.5rem, 6vw, 7rem)) * 2 / 2.85);
   }
 
-  :is(.approach-inner, .grid-inner),
-  .testimonial-grid {
+  :is(.approach-inner, .grid-inner) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -824,12 +837,10 @@ html {
   }
 
   :is(.select-work-inner, .split-grid),
-  :is(.approach-inner, .grid-inner),
-  .testimonial-grid {
+  :is(.approach-inner, .grid-inner) {
     column-gap: clamp(1.5rem, 4vw, 4rem);
   }
 
-  .testimonials,
   .full-row {
     grid-column: 1 / -1;
   }
