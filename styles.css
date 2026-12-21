@@ -412,7 +412,11 @@ html {
 
 /* Stack slides in one grid cell so the tallest sets the height before paint. */
 @media (prefers-reduced-motion: no-preference) {
-  .vertical-slider { overflow: clip; }
+  .vertical-slider {
+    overflow: clip;
+    mask-position: center;
+    mask-repeat: no-repeat;
+  }
   .vertical-slider > * { grid-area: 1 / 1; }
   .vertical-slider > :not(:first-child) { visibility: hidden; }
   .vertical-slider > :focus-visible { outline-offset: -4px; }

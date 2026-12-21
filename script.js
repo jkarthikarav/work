@@ -91,14 +91,11 @@ function startVerticalSlider(container) {
   let timer;
   let animations = [];
 
-  function schedule(delay = interval) {
-    clearTimeout(timer);
-    if (!motion.matches || document.hidden || container.matches(":focus-within") ||
-        (matchMedia("(hover: hover)").matches && container.matches(":hover"))) return;
-    timer = setTimeout(advance, delay);
-  }
-
   function advance() {
+    // Keep each slider on its original cadence, even when a tick is skipped.
+    timer = setTimeout(advance, interval);
+    if (document.hidden || container.matches(":focus-within")) return;
+
     const previous = slides[index];
     index = (index + 1) % slides.length;
     const next = slides[index];
@@ -107,7 +104,16 @@ function startVerticalSlider(container) {
     next.inert = false;
     previous.style.visibility = "hidden";
     next.style.visibility = "visible";
+    // Expand the gradient beyond the viewport at both ends of the slide
+    // so stationary borders remain sharp. The mask disappears on finish.
+    const maskImage = "linear-gradient(transparent, black 12%, black 88%, transparent)";
     animations = [
+      container.animate([
+        { maskImage, maskSize: "100% 132%" },
+        { maskImage, maskSize: "100% 100%", offset: 0.18 },
+        { maskImage, maskSize: "100% 100%", offset: 0.82 },
+        { maskImage, maskSize: "100% 132%" }
+      ], { duration: options.duration }),
       previous.animate([
         { transform: "translateY(0)", visibility: "visible" },
         { transform: "translateY(calc(-100% - 1rem))", visibility: "visible" }
@@ -117,24 +123,21 @@ function startVerticalSlider(container) {
         { transform: "translateY(0)" }
       ], options)
     ];
-    schedule();
   }
 
   function reset() {
+    clearTimeout(timer);
     animations.forEach(animation => animation.cancel());
     slides.forEach(slide => {
       slide.inert = false;
       slide.style.removeProperty("visibility");
     });
     index = 0;
-    schedule(interval + Number(container.dataset.offset || 0));
+    if (motion.matches) {
+      timer = setTimeout(advance, interval + Number(container.dataset.offset || 0));
+    }
   }
 
-  container.addEventListener("mouseenter", () => schedule());
-  container.addEventListener("mouseleave", () => schedule());
-  container.addEventListener("focusin", () => clearTimeout(timer));
-  container.addEventListener("focusout", () => setTimeout(() => schedule(), 0));
-  document.addEventListener("visibilitychange", () => schedule());
   motion.addEventListener("change", reset);
   reset();
 }
