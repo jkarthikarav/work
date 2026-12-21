@@ -350,18 +350,17 @@ html {
   }
 }
 
-.hero-intro h1,
+.hero-card h1,
 .hero-card h2 {
   margin: 0 0 .75rem;
 }
 
-.hero-intro p,
 .hero-card p {
   margin: 0;
   max-width: 45ch;
 }
 
-.hero-intro .hero-card-label {
+.hero-card .hero-card-label {
   margin-bottom: .625rem;
   color: var(--card-label);
   font-size: var(--size-small);
@@ -380,12 +379,8 @@ html {
   color: var(--link);
 }
 
-.hero-intro {
-  padding-block: clamp(1.25rem, 2.1vw, 2.75rem);
-}
-
 .hero-card .statement {
-  font-size: var(--size-h2);
+  font-size: var(--size-h3);
   line-height: 1.2;
   font-weight: 400;
   color: var(--slogan);
