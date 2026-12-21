@@ -350,17 +350,18 @@ html {
   }
 }
 
-.hero-card h1,
+.hero-intro h1,
 .hero-card h2 {
   margin: 0 0 .75rem;
 }
 
+.hero-intro p,
 .hero-card p {
   margin: 0;
   max-width: 45ch;
 }
 
-.hero-card .hero-card-label {
+.hero-intro .hero-card-label {
   margin-bottom: .625rem;
   color: var(--card-label);
   font-size: var(--size-small);
@@ -377,6 +378,34 @@ html {
   padding-top: 1.25rem;
   margin-top: auto;
   color: var(--link);
+}
+
+.hero-intro {
+  padding-block: clamp(1.25rem, 2.1vw, 2.75rem);
+}
+
+.hero-card .statement {
+  font-size: var(--size-h2);
+  line-height: 1.2;
+  font-weight: 400;
+  color: var(--slogan);
+}
+
+.statement strong { font-weight: 700; }
+.statement .accent { color: var(--card-label); }
+
+.vertical-slider {
+  display: grid;
+  min-width: 0;
+  gap: 1rem;
+}
+
+/* Stack slides in one grid cell so the tallest sets the height before paint. */
+@media (prefers-reduced-motion: no-preference) {
+  .vertical-slider { overflow: clip; }
+  .vertical-slider > * { grid-area: 1 / 1; }
+  .vertical-slider > :not(:first-child) { visibility: hidden; }
+  .vertical-slider > :focus-visible { outline-offset: -4px; }
 }
 
 .hero-logo {

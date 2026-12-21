@@ -28,8 +28,8 @@
   <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
   <link rel="manifest" href="assets/favicon/site.webmanifest">
-  <link rel="stylesheet" href="styles.css?v=20261214-15">
-  <script src="script.js?v=20261214-8" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261220-1">
+  <script src="script.js?v=20261220-1" defer></script>
 </head>
 <body>
   <div class="site-navigation" data-hero-visible="true">
@@ -45,23 +45,34 @@
     <section class="hero" data-theme="dark" aria-labelledby="hero-title">
       <div class="hero-inner">
         <div class="hero-cards">
-          <div class="hero-card">
+          <div class="hero-intro">
             <p class="hero-card-label" id="greeting" aria-hidden="true">Hello, I'm Karthik</p>
             <h1 class="slogan" id="hero-title">A better way to do business.</h1>
             <p>I bring together business understanding, design and technology to improve how organizations operate and serve their audiences.</p>
           </div>
-          <a class="hero-card" href="https://copywritingcreatives.substack.com/p/case-study-behind-the-scenes-of-a" target="_blank" aria-label="Read full story about my latest project at Copywriting Creatives" target="_blank" rel="noopener">
-            <p class="hero-card-label">Currently</p>
-            <h2>Lead Product Designer at Copywriting Creatives</h2>
-            <p>Helping nonprofit and healthcare organizations better connect people with their services.</p>
-            <span class="card-action">Latest work at CC<span aria-hidden="true">→</span></span>
-          </a>
-          <a class="hero-card" href="work/ece/tnfc/" aria-label="Read full story about the Toronto Nanofabrication Centre">
-            <p class="hero-card-label">Featured work</p>
-            <h2>Making research facilities more accessible.</h2>
-            <p>Bringing the Toronto Nanofabrication Centre into the University of Toronto's departmental digital ecosystem.</p>
-            <span class="card-action">Read full story <span aria-hidden="true">→</span></span>
-          </a>
+          <div class="vertical-slider" role="group" aria-label="Current roles">
+            <a class="hero-card" href="https://copywritingcreatives.substack.com/p/case-study-behind-the-scenes-of-a" target="_blank" rel="noopener">
+              <p class="statement"><strong>Helping nonprofit and healthcare organizations</strong> better connect people with their services through <strong class="accent">Copywriting Creatives</strong>.</p>
+            </a>
+            <div class="hero-card">
+              <p class="statement">Helping <strong>businesses improve operational workflows</strong> through <strong class="accent">JKR Business Consultancy</strong>.</p>
+            </div>
+            <div class="hero-card">
+              <p class="statement">Supporting <strong>day-to-day operations</strong> at <strong class="accent">Healthy Planet</strong> by working across departments.</p>
+            </div>
+          </div>
+          <div class="vertical-slider" role="group" aria-label="Featured work" data-offset="10000">
+            <a class="hero-card" href="work/ece/tnfc/" aria-label="Read full story about the Toronto Nanofabrication Centre">
+              <h2>Making research facilities more accessible.</h2>
+              <p>Bringing the Toronto Nanofabrication Centre into the University of Toronto's departmental digital ecosystem.</p>
+              <span class="card-action">Read full story <span aria-hidden="true">→</span></span>
+            </a>
+            <a class="hero-card" href="work/fiip/ai-pilot/" aria-label="Read full story about the AI pilot at FIIP Studios">
+              <h2>Helping a creative studio navigate AI adoption.</h2>
+              <p>Working with FIIP Studios to help quickly fit emerging AI tools into their video production workflows.</p>
+              <span class="card-action">Read full story <span aria-hidden="true">→</span></span>
+            </a>
+          </div>
         </div>
         <img class="hero-logo" src="assets/Logo-full-on-dark.webp" alt="Karthik" width="1553" height="197">
       </div>

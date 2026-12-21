@@ -82,3 +82,61 @@ if (navigation && pageHero) {
   new ResizeObserver(updateNavigation).observe(pageHero);
   updateNavigation();
 }
+
+function startVerticalSlider(container) {
+  const slides = [...container.children];
+  const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+  const interval = 20000;
+  let index = 0;
+  let timer;
+  let animations = [];
+
+  function schedule(delay = interval) {
+    clearTimeout(timer);
+    if (!motion.matches || document.hidden || container.matches(":focus-within") ||
+        (matchMedia("(hover: hover)").matches && container.matches(":hover"))) return;
+    timer = setTimeout(advance, delay);
+  }
+
+  function advance() {
+    const previous = slides[index];
+    index = (index + 1) % slides.length;
+    const next = slides[index];
+    const options = { duration: 700, easing: "cubic-bezier(.65,0,.25,1)" };
+    previous.inert = true;
+    next.inert = false;
+    previous.style.visibility = "hidden";
+    next.style.visibility = "visible";
+    animations = [
+      previous.animate([
+        { transform: "translateY(0)", visibility: "visible" },
+        { transform: "translateY(calc(-100% - 1rem))", visibility: "visible" }
+      ], options),
+      next.animate([
+        { transform: "translateY(calc(100% + 1rem))" },
+        { transform: "translateY(0)" }
+      ], options)
+    ];
+    schedule();
+  }
+
+  function reset() {
+    animations.forEach(animation => animation.cancel());
+    slides.forEach(slide => {
+      slide.inert = false;
+      slide.style.removeProperty("visibility");
+    });
+    index = 0;
+    schedule(interval + Number(container.dataset.offset || 0));
+  }
+
+  container.addEventListener("mouseenter", () => schedule());
+  container.addEventListener("mouseleave", () => schedule());
+  container.addEventListener("focusin", () => clearTimeout(timer));
+  container.addEventListener("focusout", () => setTimeout(() => schedule(), 0));
+  document.addEventListener("visibilitychange", () => schedule());
+  motion.addEventListener("change", reset);
+  reset();
+}
+
+document.querySelectorAll(".vertical-slider").forEach(startVerticalSlider);
