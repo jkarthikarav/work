@@ -1,0 +1,49 @@
+name: Update sitemap
+on:
+  schedule:
+    # Check elapsed days daily so short months never reset the interval.
+    - cron: '17 7 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/update-sitemap.yml'
+      - '.github/scripts/sitemap.mjs'
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: sitemap
+
+jobs:
+  sitemap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Check schedule and generate sitemap
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            node .github/scripts/sitemap.mjs --scheduled
+          else
+            node .github/scripts/sitemap.mjs
+          fi
+      - name: Commit the check and publish changed URLs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add sitemap.xml .github/sitemap-check.txt
+          if git diff --cached --quiet; then exit 0; fi
+          publish=false
+          if ! git diff --cached --quiet -- sitemap.xml; then publish=true; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Record sitemap check"
+          git push origin HEAD:main
+          if [ "$publish" = true ]; then
+            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          fi
