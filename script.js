@@ -162,3 +162,49 @@ document.querySelectorAll(".video-background > video").forEach(video => {
   reduced.addEventListener("change", update);
   document.addEventListener("visibilitychange", update);
 });
+
+document.querySelectorAll(".scroll-sequence").forEach(section => {
+  const frame = section.querySelector(".scroll-frame");
+  const items = [...frame.querySelectorAll("li")];
+  const scales = frame.querySelectorAll(".bearing");
+  const motion = matchMedia("screen and (min-height: 30rem) and (prefers-reduced-motion: no-preference)");
+  let active = -1;
+  let pending = false;
+
+  function render() {
+    pending = false;
+    if (!motion.matches) return;
+    const distance = section.offsetHeight - frame.offsetHeight;
+    const progress = Math.min(1, Math.max(0, -section.getBoundingClientRect().top / distance));
+    const position = progress * (items.length - 1);
+    const index = Math.round(position);
+    if (index !== active) {
+      items.forEach((item, i) => item.classList.toggle("is-current", i === index));
+      active = index;
+    }
+    const shift = "calc(" + (-9 * (position % 1)) + " * var(--step))";
+    scales.forEach(scale => scale.style.setProperty("--shift", shift));
+  }
+
+  function schedule() {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(render);
+  }
+
+  function configure() {
+    section.classList.toggle("is-pinned", motion.matches);
+    if (motion.matches) {
+      window.addEventListener("scroll", schedule, { passive: true });
+      window.addEventListener("resize", schedule);
+      render();
+    } else {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    }
+  }
+
+  motion.addEventListener("change", configure);
+  window.addEventListener("pageshow", schedule);
+  configure();
+});
